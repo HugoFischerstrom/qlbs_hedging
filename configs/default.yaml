@@ -1,0 +1,28 @@
+# Default experiment configuration (mirrors the course notebook)
+market:
+  S0: 100.0        # initial stock price
+  mu: 0.05         # drift
+  sigma: 0.15      # volatility
+  r: 0.03          # risk-free rate
+  maturity: 1.0    # years
+  n_steps: 6       # rebalancing dates
+  n_paths: 10000   # Monte Carlo paths
+
+option:
+  strike: 100.0
+  kind: put        # put | call
+
+learner:
+  risk_lambda: 0.001   # risk aversion
+  reg_param: 0.001     # ridge regularisation for all regressions
+  n_basis: 12          # number of B-spline basis functions
+  spline_degree: 3     # 3 = cubic
+  eta: 0.5             # off-policy action noise: a = a* * U[1-eta, 1+eta]
+  hedge_coef: 0.0      # 0 = pure risk-minimising hedge; 1 uses 1/(2*gamma*lambda)
+
+costs:
+  kind: quadratic          # quadratic: k * S_t * (a_t - a_{t-1})^2 | proportional: k * S_t * |a_t - a_{t-1}|
+  k: 0.0                   # transaction-cost rate; 0 = no costs
+  unwind_at_maturity: true # pay to close the hedge at T
+
+seed: 42
